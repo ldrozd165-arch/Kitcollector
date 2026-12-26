@@ -13,6 +13,7 @@ import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import java.util.Locale;
 
@@ -25,7 +26,8 @@ public final class KitCollectorClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         key = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-            "key.kitcollector.activate", GLFW.GLFW_KEY_K, "category.kitcollector"));
+            "key.kitcollector.activate", GLFW.GLFW_KEY_K,
+            KeyBinding.Category.create(Identifier.of("kitcollector", "main"))));
         ClientTickEvents.END_CLIENT_TICK.register(KitCollectorClient::tick);
     }
 
@@ -82,7 +84,8 @@ public final class KitCollectorClient implements ClientModInitializer {
 
     private static boolean wanted(ItemStack s) {
         if (s.isOf(Items.PAPER) || s.isOf(Items.SNOWBALL) || s.isOf(Items.STICK)
-            || s.isOf(Items.EGG) || s.isOf(Items.TNT) || s.isOf(Items.CHAIN)
+            || s.isOf(Items.EGG) || s.isOf(Items.TNT)
+            || s.isOf(Registries.ITEM.get(Identifier.ofVanilla("chain")))
             || s.isOf(Items.BLAZE_ROD) || s.isOf(Items.ELYTRA)
             || s.isOf(Items.SHORT_GRASS) || s.isOf(Items.TALL_GRASS)) return true;
         String n = s.getName().getString().toLowerCase(Locale.ROOT);
