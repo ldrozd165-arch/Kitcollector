@@ -51,8 +51,8 @@ public final class KitCollectorClient implements ClientModInitializer {
             for (int i=0; i<end; i++) {
                 Slot s = h.slots.get(i);
                 if (s.hasStack() && s.getStack().isOf(Items.NETHER_STAR)) {
-                    // button=1 is a right mouse click (PPM), not left click.
-                    c.interactionManager.clickSlot(h.syncId, s.id, RIGHT_CLICK, SlotActionType.PICKUP, c.player);
+                    // Nether Star kit selection: button=0 is left mouse click (LPM).
+                    c.interactionManager.clickSlot(h.syncId, s.id, LEFT_CLICK, SlotActionType.PICKUP, c.player);
                     firstMenu = h; stage = Stage.WAIT_REWARD; ticks = 0; return;
                 }
             }
