@@ -88,13 +88,14 @@ public final class KitCollectorClient implements ClientModInitializer {
 
     private static boolean wanted(ItemStack s) {
         if (s.isOf(Items.PAPER) || s.isOf(Items.SNOWBALL) || s.isOf(Items.STICK)
-            || s.isOf(Items.EGG) || s.isOf(Items.TNT)
+            || s.isOf(Items.EGG) || s.isOf(Items.TNT) || s.isOf(Items.IRON_HOE)
             || s.isOf(Registries.ITEM.get(Identifier.ofVanilla("chain")))
             || s.isOf(Items.BLAZE_ROD) || s.isOf(Items.ELYTRA)
             || s.isOf(Items.SHORT_GRASS) || s.isOf(Items.TALL_GRASS)) return true;
         String n = s.getName().getString().toLowerCase(Locale.ROOT);
         String id = Registries.ITEM.getId(s.getItem()).getPath().toLowerCase(Locale.ROOT);
-        return n.contains("tall grass") || n.contains("tall_grass") || id.contains("tallgrass");
+        return id.equals("iron_chain") || n.contains("iron chain")
+            || n.contains("tall grass") || n.contains("tall_grass") || id.contains("tallgrass");
     }
     private static void stop(MinecraftClient c, String msg) {
         c.player.sendMessage(Text.literal("[KitCollector] " + msg), true); reset();
