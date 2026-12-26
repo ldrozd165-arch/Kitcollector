@@ -18,6 +18,9 @@ import org.lwjgl.glfw.GLFW;
 import java.util.Locale;
 
 public final class KitCollectorClient implements ClientModInitializer {
+    private static final int LEFT_CLICK = 0;
+    private static final int RIGHT_CLICK = 1;
+
     private enum Stage { IDLE, WAIT_KIT, WAIT_REWARD, CLEAN }
     private static KeyBinding key;
     private static Stage stage = Stage.IDLE;
@@ -48,7 +51,8 @@ public final class KitCollectorClient implements ClientModInitializer {
             for (int i=0; i<end; i++) {
                 Slot s = h.slots.get(i);
                 if (s.hasStack() && s.getStack().isOf(Items.NETHER_STAR)) {
-                    c.interactionManager.clickSlot(h.syncId, s.id, 1, SlotActionType.PICKUP, c.player);
+                    // button=1 is a right mouse click (PPM), not left click.
+                    c.interactionManager.clickSlot(h.syncId, s.id, RIGHT_CLICK, SlotActionType.PICKUP, c.player);
                     firstMenu = h; stage = Stage.WAIT_REWARD; ticks = 0; return;
                 }
             }
@@ -72,9 +76,9 @@ public final class KitCollectorClient implements ClientModInitializer {
                 if (!s.hasStack()) continue;
                 ItemStack stack = s.getStack();
                 if (wanted(stack))
-                    c.interactionManager.clickSlot(h.syncId, s.id, 0, SlotActionType.QUICK_MOVE, c.player);
+                    c.interactionManager.clickSlot(h.syncId, s.id, LEFT_CLICK, SlotActionType.QUICK_MOVE, c.player);
                 else
-                    c.interactionManager.clickSlot(h.syncId, s.id, 1, SlotActionType.THROW, c.player);
+                    c.interactionManager.clickSlot(h.syncId, s.id, RIGHT_CLICK, SlotActionType.THROW, c.player);
                 emptyTicks = 0;
                 return;
             }
